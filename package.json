@@ -1,0 +1,36 @@
+{
+  "name": "support_chatbot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "dev:watch": "nodemon --exec \"npm run dev\" --watch server",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "db:generate": "npx drizzle-kit generate",
+    "db:migrate": "npx drizzle-kit migrate",
+    "db:push": "npx drizzle-kit push"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "@nuxt/image": "^2.0.0",
+    "@tailwindcss/vite": "^4.3.2",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^1.0.0-rc.4",
+    "nodemon": "^3.1.14",
+    "nuxt": "^4.4.8",
+    "openai": "^6.45.0",
+    "remark-html": "^16.0.1",
+    "remark-parse": "^11.0.0",
+    "tailwindcss": "^4.3.2",
+    "uuid": "^14.0.1",
+    "vue": "^3.5.35",
+    "vue-router": "^5.1.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^1.0.0-rc.4",
+    "tsx": "^4.23.0"
+  }
+}
