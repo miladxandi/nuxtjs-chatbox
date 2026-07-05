@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps({
+defineProps({
   message: {
     type: String,
     required: true,
@@ -9,10 +9,6 @@ const props = defineProps({
     required: true,
   }
 })
-
-const handleClick = async (id: any) => {
-  console.log(id)
-}
 </script>
 
 <template>
@@ -25,7 +21,7 @@ const handleClick = async (id: any) => {
     </div>
     <button
         class="cursor-pointer w-full bg-gradient-to-br from-amber-400 to-amber-600 text-white py-3 px-6 rounded-xl text-sm font-medium hover:scale-[1.02] hover:shadow-lg hover:shadow-amber-500/40 active:scale-95 transition-all duration-300"
-        @click="handleClick(props.id)"
+        @click="$emit('select',id)"
     >
       کلیک کن
     </button>

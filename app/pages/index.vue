@@ -1,12 +1,15 @@
 <template>
   <Header  :name="name??'ناشناس'"/>
   <div class="flex flex-col gap-4 px-5 py-6 flex-1 overflow-y-auto" >
-    <span v-if="chat_ids.length===0" v-for="message in messages" :key="message.id" >
-      <IncomingMessage v-if="message.sender_type!=='human'" :message="message.text" />
+    <span v-if="chat_id != null && chats_loaded" v-for="message in messages" :key="message.id" >
+      <Incoming v-if="message.sender_type!=='human'" :message="message.text" />
       <Outgoing v-if="message.sender_type==='human'" :message="message.text" />
     </span>
-    <span v-else v-for="chat in chat_ids" :key="chat.chat_id" >
-      <ChatSelector :id="chat.id" :message="chat.text" />
+    <span v-else >
+      <ChatSelectorSkeleton v-if="chat_ids.length===0" />
+      <span v-else v-for="chat in chat_ids" :key="chat.chat_id" >
+        <ChatSelector :id="chat.chat_id" @select="id => { chat_id = id; console.log(chat_id) }" :message="chat.text" />
+      </span>
     </span>
   </div>
   <div class="flex items-center gap-3 px-4 py-4 bg-white/5 backdrop-blur border-t border-white/10">
@@ -29,12 +32,13 @@
 </template>
 <script setup>
 import { ref } from 'vue';
-import IncomingMessage from '@/components/IncomingMessage'
+import ChatSelectorSkeleton from "~/components/SkeletonComponents/ChatSelectorSkeleton.vue";
 
 
 let message = ref('');
 let messages = ref([]);
 let user_id = ref(useCookie("user_id"));
+let chats_loaded = ref(false);
 let chat_id = ref(null);
 let chat_ids = ref([]);
 let name = ref(null)
@@ -133,7 +137,6 @@ function sendMessage() {
 }
 
 function getMessages(){
-  console.log("ok")
   fetch("http://localhost:3000/api/messages", {
     method: 'GET',
     headers: {
@@ -149,8 +152,8 @@ function getMessages(){
     }
   })
 }
+
 function getAllChatIds(){
-  console.log("ok")
   fetch("http://localhost:3000/api/messages/get-all", {
     method: 'GET',
     headers: {
@@ -160,19 +163,38 @@ function getAllChatIds(){
   }).then(async res => {
     const response = await res.json();
     if (response.success) {
-      console.log(JSON.stringify(response.data));
       chat_ids.value = response.data;
+      if (chat_id.value==null && chat_ids.value.length===0) {
+        chats_loaded.value = true;
+        messages.value.push({
+          sender_type: 'bot',
+          text: "لطفا نام خود را وارد کنید."
+        });
+      }
     }
   })
 }
-getAllChatIds();
 
-if (chat_id.value==null && chat_ids.value.length===0) {
-  messages.value.push({
-    sender_type: 'bot',
-    text: "لطفا نام خود را وارد کنید."
-  });
+function getUser(){
+  if (user_id.value==null) return null;
+  fetch("http://localhost:3000/api/users", {
+    method: 'GET',
+    headers: {
+      "Accept": "application/json",
+      "user_id": user_id.value,
+    }
+
+  }).then(async res => {
+    const response = await res.json();
+    if (response.success) {
+      name.value = response.data[0].name;
+    }
+  })
 }
+
+setTimeout(getAllChatIds,5000)
+getUser();
+
 
 if (import.meta.client) {
   setInterval(()=>{

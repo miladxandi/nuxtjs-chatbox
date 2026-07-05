@@ -13,5 +13,10 @@ export default defineNuxtConfig({
       tailwindcss(),
     ],
   },
+  ui: {
+    skeleton: {
+      base: 'animate-pulse rounded-md bg-elevated'
+    }
+  },
   compatibilityDate: '2024-04-03',
 })

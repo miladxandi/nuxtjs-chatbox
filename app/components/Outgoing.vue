@@ -1,17 +1,10 @@
 <script setup lang="ts">
-import remarkHtml from 'remark-html'
-import remarkParse from 'remark-parse'
-import {unified} from 'unified'
-const props = defineProps({
+defineProps({
   message: {
     type: String,
     required: true,
   }
 })
-props.message = await unified()
-    .use(remarkParse)
-    .use(remarkHtml)
-    .process(props.message)
 </script>
 
 <template>
